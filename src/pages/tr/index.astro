@@ -17,7 +17,7 @@ const trOutreach = (await getCollection('outreach'))
 <BaseLayout
   lang="tr"
   title={PROFILE.titleTr}
-  description="Doç. Dr. Ahmet Dervişoğlu — Örten çift yıldızlar, yüksek çözünürlüklü yıldız tayfçılığı, bilimsel yazılımlar ve bilim–toplum çalışmaları."
+  description="Prof. Dr. Ahmet Dervişoğlu — Örten çift yıldızlar, yüksek çözünürlüklü yıldız tayfçılığı, bilimsel yazılımlar ve bilim–toplum çalışmaları."
 >
   <section class="hero">
     <div class="container">
@@ -30,7 +30,7 @@ const trOutreach = (await getCollection('outreach'))
             kütle aktarımının yüzey kimyasal bolluklarına etkileri üzerine çalışan gözlemsel ve hesaplamalı astrofizikçi.
           </p>
           <p class="affil-line">
-            Öğretim Üyesi, <strong>Atatürk Üniversitesi</strong> (Astronomi ve Uzay Bilimleri Bölümü)
+            Profesör Doktor, <strong>Atatürk Üniversitesi</strong> (Astronomi ve Uzay Bilimleri Bölümü)
             &nbsp;·&nbsp; Başuzman Araştırmacı &amp; Gözlem Koordinatörlüğü, <strong>Türkiye Ulusal Gözlemevleri (TRGÖZ)</strong>.
           </p>
           <div class="btn-row">
@@ -41,17 +41,16 @@ const trOutreach = (await getCollection('outreach'))
           </div>
         </div>
 
-        <figure class="plotter-frame">
-          <img
-            src="/images/figures/fig03_sb2_rv_and_lc_binary.png"
-            alt="astropen ile çizilmiş çift çizgili çift yıldız dikine hız ve örten ışık eğrisi grafiği"
-            loading="eager"
-          />
-          <figcaption>
-            <a href="/tr/yazilimlar/"><strong>astropen</strong></a> ile çizilmiş eşzamanlı SB2 dikine hız yörüngesi
-            ve örten ışık eğrisi tanılama grafiği (klasik Hershey vektör tipografi).
-          </figcaption>
-        </figure>
+        <div class="portrait-wrap">
+          <figure class="portrait-card">
+            <img
+              src={PROFILE.portraitUrl}
+              alt="Prof. Dr. Ahmet Dervişoğlu gözlemevi kubbesi içinde portre"
+              loading="eager"
+            />
+            <figcaption>Prof. Dr. Ahmet Dervişoğlu · Erzurum</figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="metrics-strip">

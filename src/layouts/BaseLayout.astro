@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title,
-  description = 'Dr. Ahmet Dervişoğlu — Astrophysicist specializing in eclipsing binary stars, high-resolution spectroscopy, scientific software, and science outreach.',
+  description = 'Prof. Dr. Ahmet Dervişoğlu — Astrophysicist specializing in eclipsing binary stars, high-resolution spectroscopy, scientific software, and science outreach.',
   lang = 'en',
   canonicalPath = Astro.url.pathname,
 } = Astro.props;
@@ -37,7 +37,9 @@ const normCurrent = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${A
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="dervisoglu.tr" />
+    <meta property="og:image" content="https://dervisoglu.tr/images/prof-ahmet-dervisoglu.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://dervisoglu.tr/images/prof-ahmet-dervisoglu.jpg" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="stylesheet"

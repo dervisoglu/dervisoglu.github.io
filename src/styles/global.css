@@ -222,6 +222,52 @@ nav.main-nav a.active {
   line-height: 1.45;
 }
 
+/* Editorial Portrait Frame */
+.portrait-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+.portrait-card {
+  margin: 0;
+  width: 100%;
+  max-width: 315px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 0.55rem;
+  box-shadow: var(--shadow-md);
+}
+.portrait-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 6px;
+}
+.portrait-card figcaption {
+  padding: 0.55rem 0.25rem 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.cv-header-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+}
+.cv-avatar {
+  width: 150px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
 /* Hero */
 .hero {
   padding: 3.6rem 0 2.6rem;
@@ -630,8 +676,14 @@ footer.site-footer {
 }
 
 @media (max-width: 860px) {
-  .hero-grid, .grid-2, .grid-3, .grid-4 {
+  .hero-grid, .grid-2, .grid-3, .grid-4, .cv-header-grid {
     grid-template-columns: 1fr;
+  }
+  .portrait-wrap {
+    justify-content: flex-start;
+  }
+  .portrait-card {
+    max-width: 260px;
   }
   .metrics-strip {
     grid-template-columns: repeat(2, 1fr);

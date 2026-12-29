@@ -2,8 +2,9 @@ export type Lang = 'en' | 'tr';
 
 export const PROFILE = {
   name: 'Ahmet Dervişoğlu',
-  titleEn: 'Assoc. Prof. Dr. Ahmet Dervişoğlu',
-  titleTr: 'Doç. Dr. Ahmet Dervişoğlu',
+  titleEn: 'Prof. Dr. Ahmet Dervişoğlu',
+  titleTr: 'Prof. Dr. Ahmet Dervişoğlu',
+  portraitUrl: '/images/prof-ahmet-dervisoglu.jpg',
   domain: 'dervisoglu.tr',
   orcid: '0000-0003-1593-1724',
   orcidUrl: 'https://orcid.org/0000-0003-1593-1724',
@@ -175,8 +176,16 @@ export const EMPLOYMENTS = [
     orgTr: 'Türkiye Ulusal Gözlemevleri (TRGÖZ)',
   },
   {
-    period: '2022 – present',
-    periodTr: '2022 – günümüz',
+    period: '2026 – present',
+    periodTr: '2026 – günümüz',
+    roleEn: 'Professor',
+    roleTr: 'Profesör Doktor',
+    orgEn: 'Atatürk University, Dept. of Astronomy and Space Sciences',
+    orgTr: 'Atatürk Üniversitesi, Astronomi ve Uzay Bilimleri Bölümü',
+  },
+  {
+    period: '2022 – 2026',
+    periodTr: '2022 – 2026',
     roleEn: 'Associate Professor',
     roleTr: 'Doçent Doktor',
     orgEn: 'Atatürk University, Dept. of Astronomy and Space Sciences',

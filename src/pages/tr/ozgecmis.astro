@@ -6,22 +6,30 @@ import { EDUCATIONS, EMPLOYMENTS, PROFILE } from '../../data/site';
 <BaseLayout
   lang="tr"
   title="Özgeçmiş"
-  description="Doç. Dr. Ahmet Dervişoğlu akademik özgeçmiş, görevler, eğitim ve kurumsal bağlantılar."
+  description="Prof. Dr. Ahmet Dervişoğlu akademik özgeçmiş, görevler, eğitim ve kurumsal bağlantılar."
 >
   <header class="page-header">
-    <div class="container">
-      <span class="kicker">Akademik Özgeçmiş</span>
-      <h1>{PROFILE.titleTr}</h1>
-      <p>
-        Atatürk Üniversitesi Astronomi ve Uzay Bilimleri Bölümü öğretim üyesi ve Türkiye Ulusal Gözlemevleri (TRGÖZ)
-        Başuzman Araştırmacısı.
-      </p>
-      <div class="btn-row" style="margin-top: 1.1rem;">
-        <a class="btn btn-primary" href={PROFILE.atauniUrl} target="_blank" rel="noopener">ATAÜNİ AVESİS</a>
-        <a class="btn" href={PROFILE.orcidUrl} target="_blank" rel="noopener">ORCID</a>
-        <a class="btn" href={PROFILE.adsUrl} target="_blank" rel="noopener">NASA ADS</a>
-        <a class="btn" href={PROFILE.githubUrl} target="_blank" rel="noopener">GitHub</a>
+    <div class="container cv-header-grid">
+      <div>
+        <span class="kicker">Akademik Özgeçmiş</span>
+        <h1>{PROFILE.titleTr}</h1>
+        <p>
+          Atatürk Üniversitesi Astronomi ve Uzay Bilimleri Bölümü profesörü ve Türkiye Ulusal Gözlemevleri (TRGÖZ)
+          Başuzman Araştırmacısı.
+        </p>
+        <div class="btn-row" style="margin-top: 1.1rem;">
+          <a class="btn btn-primary" href={PROFILE.atauniUrl} target="_blank" rel="noopener">ATAÜNİ AVESİS</a>
+          <a class="btn" href={PROFILE.orcidUrl} target="_blank" rel="noopener">ORCID</a>
+          <a class="btn" href={PROFILE.adsUrl} target="_blank" rel="noopener">NASA ADS</a>
+          <a class="btn" href={PROFILE.githubUrl} target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
+      <img
+        class="cv-avatar"
+        src={PROFILE.portraitUrl}
+        alt="Prof. Dr. Ahmet Dervişoğlu"
+        loading="eager"
+      />
     </div>
   </header>
 

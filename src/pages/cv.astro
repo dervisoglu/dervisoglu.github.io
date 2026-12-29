@@ -6,22 +6,30 @@ import { EDUCATIONS, EMPLOYMENTS, PROFILE } from '../data/site';
 <BaseLayout
   lang="en"
   title="Curriculum Vitae"
-  description="Academic biography, appointments, education, and institutional links for Assoc. Prof. Dr. Ahmet Dervişoğlu."
+  description="Academic biography, appointments, education, and institutional links for Prof. Dr. Ahmet Dervişoğlu."
 >
   <header class="page-header">
-    <div class="container">
-      <span class="kicker">Curriculum Vitae</span>
-      <h1>{PROFILE.titleEn}</h1>
-      <p>
-        Associate Professor of Astrophysics at Atatürk University and Senior Researcher at Türkiye National
-        Observatories (TRGÖZ).
-      </p>
-      <div class="btn-row" style="margin-top: 1.1rem;">
-        <a class="btn btn-primary" href={PROFILE.orcidUrl} target="_blank" rel="noopener">ORCID Record</a>
-        <a class="btn" href={PROFILE.atauniUrl} target="_blank" rel="noopener">ATAÜNİ AVESİS</a>
-        <a class="btn" href={PROFILE.adsUrl} target="_blank" rel="noopener">NASA ADS</a>
-        <a class="btn" href={PROFILE.githubUrl} target="_blank" rel="noopener">GitHub</a>
+    <div class="container cv-header-grid">
+      <div>
+        <span class="kicker">Curriculum Vitae</span>
+        <h1>{PROFILE.titleEn}</h1>
+        <p>
+          Professor of Astrophysics at Atatürk University and Senior Researcher at Türkiye National
+          Observatories (TRGÖZ).
+        </p>
+        <div class="btn-row" style="margin-top: 1.1rem;">
+          <a class="btn btn-primary" href={PROFILE.orcidUrl} target="_blank" rel="noopener">ORCID Record</a>
+          <a class="btn" href={PROFILE.atauniUrl} target="_blank" rel="noopener">ATAÜNİ AVESİS</a>
+          <a class="btn" href={PROFILE.adsUrl} target="_blank" rel="noopener">NASA ADS</a>
+          <a class="btn" href={PROFILE.githubUrl} target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
+      <img
+        class="cv-avatar"
+        src={PROFILE.portraitUrl}
+        alt="Prof. Dr. Ahmet Dervişoğlu"
+        loading="eager"
+      />
     </div>
   </header>
 
