@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RESEARCH_THEMES } from '../../data/site';
+---
+
+<BaseLayout
+  lang="tr"
+  title="Araştırma"
+  description="Örten çift yıldızlar, tayfsal ayırma, NLTE kimyasal bolluk analizi, radyal olmayan zonklamalar ve çift yıldız evrimi araştırmaları."
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="kicker">Araştırma Programı</span>
+      <h1>Çift Yıldızlar, Tayfçılık ve Yıldız Evrimi</h1>
+      <p>
+        Araştırmalarım, yüksek çözünürlüklü optik echelle tayfçılığı ile uzay tabanlı ışıkölçüm verilerini (TESS,
+        Kepler) birleştirerek yakın ve çoklu çift yıldız sistemlerindeki yıldızların modelden bağımsız kütle, yarıçap,
+        yüzey kimyasal bolluğu ve zonklama özelliklerini ortaya koymaya odaklanır.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container" style="display: flex; flex-direction: column; gap: 2.5rem;">
+      {RESEARCH_THEMES.map((theme) => (
+        <div class="hero-grid" style="align-items: start;">
+          <div>
+            <div class="tag-row" style="margin-bottom: 0.55rem;">
+              {theme.tags.map((t) => <span class="tag tag-accent">{t}</span>)}
+            </div>
+            <h2 style="font-size: 1.55rem; margin-bottom: 0.6rem;">{theme.titleTr}</h2>
+            <p style="color: var(--ink-soft); margin: 0;">{theme.summaryTr}</p>
+          </div>
+          <figure class="plotter-frame">
+            <img src={theme.figure} alt={theme.captionTr} loading="lazy" />
+            <figcaption>{theme.captionTr}</figcaption>
+          </figure>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Gözlemsel Altyapı ve İşbirlikleri</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Türkiye Ulusal Gözlemevleri (TRGÖZ)</h3>
+          <p>
+            4 metrelik Doğu Anadolu Gözlemevi (DAG400) ve TÜBİTAK Ulusal Gözlemevi (TUG / RTT150) başta olmak üzere
+            ulusal optik tayfçılık ve gözlem koordinasyonu çalışmalarına bilimsel katkı.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Uluslararası Tayfçılık Ağları</h3>
+          <p>
+            Avrupa ve Avrasya bölgesindeki gözlemevleri ve araştırma gruplarıyla (Zagreb Üniversitesi, HERMES/Mercator
+            gözlemleri ve bölgesel gözlemevi ağları) yürütülen çift yıldız ve büyük kütleli yıldız bolluk çalışmaları.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

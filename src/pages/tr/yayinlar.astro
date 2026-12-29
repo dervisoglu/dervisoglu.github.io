@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import { PROFILE } from '../../data/site';
+import pubsData from '../../data/publications.json';
+---
+
+<BaseLayout
+  lang="tr"
+  title="Yayınlar"
+  description="Doç. Dr. Ahmet Dervişoğlu'nun OpenAlex ve ORCID ile senkronize edilen bilimsel yayın listesi."
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="kicker">Bibliyografya</span>
+      <h1>Bilimsel Yayınlar</h1>
+      <p>
+        OpenAlex ve ORCID kayıtlarından düzenli olarak senkronize edilen hakemli dergi makaleleri, konferans
+        bildirileri ve veri katalogları. Kategoriye göre filtreleyebilir, arama yapabilir ve BibTeX kaydını tek
+        tıkla görüntüleyebilirsiniz.
+      </p>
+      <div class="btn-row" style="margin-top: 1.1rem;">
+        <a class="btn" href={PROFILE.adsUrl} target="_blank" rel="noopener">NASA ADS</a>
+        <a class="btn" href={PROFILE.orcidUrl} target="_blank" rel="noopener">ORCID ({PROFILE.orcid})</a>
+        <a class="btn" href={PROFILE.atauniUrl} target="_blank" rel="noopener">ATAÜNİ AVESİS</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <PublicationList
+        publications={pubsData.publications}
+        updatedAt={pubsData.updated_at}
+        lang="tr"
+      />
+    </div>
+  </section>
+</BaseLayout>

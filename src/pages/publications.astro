@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationList from '../components/PublicationList.astro';
+import { PROFILE } from '../data/site';
+import pubsData from '../data/publications.json';
+---
+
+<BaseLayout
+  lang="en"
+  title="Publications"
+  description="Complete publication list of Assoc. Prof. Dr. Ahmet Dervişoğlu, synced with OpenAlex and ORCID."
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="kicker">Bibliography</span>
+      <h1>Publications</h1>
+      <p>
+        Peer-reviewed journal articles, conference proceedings, and data catalogs automatically synchronized from
+        OpenAlex and ORCID. Filter by category, search keywords, or copy BibTeX entries directly.
+      </p>
+      <div class="btn-row" style="margin-top: 1.1rem;">
+        <a class="btn" href={PROFILE.adsUrl} target="_blank" rel="noopener">NASA ADS Profile</a>
+        <a class="btn" href={PROFILE.orcidUrl} target="_blank" rel="noopener">ORCID ({PROFILE.orcid})</a>
+        <a class="btn" href={PROFILE.openalexUrl} target="_blank" rel="noopener">OpenAlex</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <PublicationList
+        publications={pubsData.publications}
+        updatedAt={pubsData.updated_at}
+        lang="en"
+      />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const trPosts = (await getCollection('outreach', ({ data }) => data.lang === 'tr'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const enPosts = (await getCollection('outreach', ({ data }) => data.lang === 'en'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout
+  lang="tr"
+  title="Bilim & Toplum"
+  description="Popüler astronomi yazıları, gökyüzü notları, gözlemevi ve tayfçılık üzerine bilim–toplum içerikleri."
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="kicker">Popüler Astronomi &amp; Gökyüzü Notları</span>
+      <h1>Bilim &amp; Toplum</h1>
+      <p>
+        Yıldızların nasıl tartıldığı, ışığın gizli alfabesi olan tayfçılık, Türkiye'nin gözlemevleri ve gökyüzü
+        olayları üzerine herkesin okuyabileceği popüler bilim yazıları ve söyleşi notları.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        {trPosts.map((post) => (
+          <article class="card">
+            <div class="tag-row" style="margin-top: 0;">
+              <span class="tag tag-warm">{post.data.category}</span>
+              <span class="tag">{post.data.date.toISOString().slice(0, 10)}</span>
+            </div>
+            <h3>
+              <a href={`/tr/bilim-toplum/${post.id}/`} style="color: inherit;">
+                {post.data.title}
+              </a>
+            </h3>
+            <p>{post.data.description}</p>
+            <div style="margin-top: auto; padding-top: 0.55rem; font-family: var(--font-mono); font-size: 0.8rem;">
+              <a href={`/tr/bilim-toplum/${post.id}/`}>Yazıyı oku →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {enPosts.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>İngilizce Seçki</h2>
+        </div>
+        <div class="grid-2">
+          {enPosts.map((post) => (
+            <article class="card">
+              <div class="tag-row" style="margin-top: 0;">
+                <span class="tag tag-accent">EN</span>
+                <span class="tag">{post.data.category}</span>
+              </div>
+              <h3>
+                <a href={`/outreach/${post.id}/`} style="color: inherit;">
+                  {post.data.title}
+                </a>
+              </h3>
+              <p>{post.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

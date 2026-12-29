@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROFILE, PUBLIC_SOFTWARE, RESEARCH_THEMES } from '../../data/site';
+import pubsData from '../../data/publications.json';
+import { getCollection } from 'astro:content';
+
+const recentPapers = pubsData.publications
+  .filter((p) => p.category === 'article')
+  .slice(0, 5);
+
+const trOutreach = (await getCollection('outreach'))
+  .filter((p) => p.data.lang === 'tr')
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout
+  lang="tr"
+  title={PROFILE.titleTr}
+  description="Doç. Dr. Ahmet Dervişoğlu — Örten çift yıldızlar, yüksek çözünürlüklü yıldız tayfçılığı, bilimsel yazılımlar ve bilim–toplum çalışmaları."
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">Astrofizik · Yıldız Tayfçılığı · Bilimsel Yazılımlar</span>
+          <h1>{PROFILE.titleTr}</h1>
+          <p class="hero-lead">
+            Örten çift ve çoklu yıldız sistemleri, tayfsal ayırma yöntemleri, radyal olmayan yıldız zonklamaları ve
+            kütle aktarımının yüzey kimyasal bolluklarına etkileri üzerine çalışan gözlemsel ve hesaplamalı astrofizikçi.
+          </p>
+          <p class="affil-line">
+            Öğretim Üyesi, <strong>Atatürk Üniversitesi</strong> (Astronomi ve Uzay Bilimleri Bölümü)
+            &nbsp;·&nbsp; Başuzman Araştırmacı &amp; Gözlem Koordinatörlüğü, <strong>Türkiye Ulusal Gözlemevleri (TRGÖZ)</strong>.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/tr/arastirma/">Araştırmalar</a>
+            <a class="btn" href="/tr/bilim-toplum/">Bilim &amp; Toplum</a>
+            <a class="btn" href="/tr/yazilimlar/">Açık Kaynak Yazılımlar</a>
+            <a class="btn" href="/tr/yayinlar/">Yayınlar ({pubsData.metrics.total_works})</a>
+          </div>
+        </div>
+
+        <figure class="plotter-frame">
+          <img
+            src="/images/figures/fig03_sb2_rv_and_lc_binary.png"
+            alt="astropen ile çizilmiş çift çizgili çift yıldız dikine hız ve örten ışık eğrisi grafiği"
+            loading="eager"
+          />
+          <figcaption>
+            <a href="/tr/yazilimlar/"><strong>astropen</strong></a> ile çizilmiş eşzamanlı SB2 dikine hız yörüngesi
+            ve örten ışık eğrisi tanılama grafiği (klasik Hershey vektör tipografi).
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-val">{pubsData.metrics.journal_articles}</div>
+          <div class="metric-label">Dergi Makalesi</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">{pubsData.metrics.first_author}</div>
+          <div class="metric-label">İlk Yazar Çalışma</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">{pubsData.metrics.total_citations}</div>
+          <div class="metric-label">Atıf (OpenAlex)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">{PUBLIC_SOFTWARE.length}</div>
+          <div class="metric-label">Açık Kaynak Yazılım</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Bilim &amp; Toplum Yazıları</h2>
+        <a class="more-link" href="/tr/bilim-toplum/">Tüm yazılar →</a>
+      </div>
+      <div class="grid-2">
+        {trOutreach.map((post) => (
+          <article class="card">
+            <div class="tag-row" style="margin-top: 0;">
+              <span class="tag tag-warm">{post.data.category}</span>
+              <span class="tag">{post.data.date.toISOString().slice(0, 10)}</span>
+            </div>
+            <h3>
+              <a href={`/tr/bilim-toplum/${post.id}/`} style="color: inherit;">
+                {post.data.title}
+              </a>
+            </h3>
+            <p>{post.data.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Araştırma Alanları</h2>
+        <a class="more-link" href="/tr/arastirma/">Detaylı araştırma programı →</a>
+      </div>
+      <div class="grid-2">
+        {RESEARCH_THEMES.map((theme) => (
+          <article class="card">
+            <h3>{theme.titleTr}</h3>
+            <p>{theme.summaryTr}</p>
+            <div class="tag-row">
+              {theme.tags.map((t) => <span class="tag">{t}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Açık Kaynak Bilimsel Yazılımlar</h2>
+        <a class="more-link" href="/tr/yazilimlar/">Yazılım sayfası →</a>
+      </div>
+      <div class="grid-3">
+        {PUBLIC_SOFTWARE.map((sw) => (
+          <article class="card">
+            <div class="tag-row" style="margin-top: 0;">
+              <span class="tag tag-accent">{sw.statusTr}</span>
+            </div>
+            <h3>{sw.name}</h3>
+            <p>{sw.taglineTr}</p>
+            <div class="tag-row">
+              {sw.stack.map((s) => <span class="tag">{s}</span>)}
+            </div>
+            <div style="margin-top: auto; padding-top: 0.65rem; display: flex; gap: 0.8rem; font-family: var(--font-mono); font-size: 0.8rem;">
+              <a href={sw.repoUrl} target="_blank" rel="noopener">GitHub →</a>
+              {sw.docsUrl && <a href={sw.docsUrl} target="_blank" rel="noopener">Dokümantasyon →</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Güncel Makaleler</h2>
+        <a class="more-link" href="/tr/yayinlar/">Tüm yayınlar ({pubsData.metrics.total_works}) →</a>
+      </div>
+      <div>
+        {recentPapers.map((p) => (
+          <div class="pub-item">
+            <div class="pub-title">{p.title}</div>
+            <div class="pub-authors">{p.authors.slice(0, 6).join(', ')}{p.authors.length > 6 ? ' ve ark.' : ''}</div>
+            <div class="pub-meta">
+              <span class="tag tag-warm">{p.year}</span>
+              <span class="pub-venue">{p.venue}</span>
+              <span class="pub-links">
+                {p.doi && <a class="pub-badge" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI</a>}
+                <a class="pub-badge" href={p.ads_url} target="_blank" rel="noopener">ADS</a>
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

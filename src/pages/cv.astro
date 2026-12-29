@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { EDUCATIONS, EMPLOYMENTS, PROFILE } from '../data/site';
+---
+
+<BaseLayout
+  lang="en"
+  title="Curriculum Vitae"
+  description="Academic biography, appointments, education, and institutional links for Assoc. Prof. Dr. Ahmet Dervişoğlu."
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="kicker">Curriculum Vitae</span>
+      <h1>{PROFILE.titleEn}</h1>
+      <p>
+        Associate Professor of Astrophysics at Atatürk University and Senior Researcher at Türkiye National
+        Observatories (TRGÖZ).
+      </p>
+      <div class="btn-row" style="margin-top: 1.1rem;">
+        <a class="btn btn-primary" href={PROFILE.orcidUrl} target="_blank" rel="noopener">ORCID Record</a>
+        <a class="btn" href={PROFILE.atauniUrl} target="_blank" rel="noopener">ATAÜNİ AVESİS</a>
+        <a class="btn" href={PROFILE.adsUrl} target="_blank" rel="noopener">NASA ADS</a>
+        <a class="btn" href={PROFILE.githubUrl} target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div>
+        <h2 style="font-size: 1.5rem; margin-bottom: 1.1rem;">Academic &amp; Observatory Appointments</h2>
+        <div class="card">
+          <div class="timeline">
+            {EMPLOYMENTS.map((e) => (
+              <div class="tl-row">
+                <div class="tl-year">{e.period}</div>
+                <div>
+                  <div class="tl-role">{e.roleEn}</div>
+                  <div class="tl-org">{e.orgEn}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 style="font-size: 1.5rem; margin-bottom: 1.1rem;">Education</h2>
+        <div class="card">
+          <div class="timeline">
+            {EDUCATIONS.map((ed) => (
+              <div class="tl-row">
+                <div class="tl-year">{ed.period}</div>
+                <div>
+                  <div class="tl-role">{ed.degreeEn}</div>
+                  <div class="tl-org">{ed.orgEn}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="card">
+        <h3>Contact &amp; Institutional Address</h3>
+        <p>
+          <strong>Department of Astronomy and Space Sciences</strong><br />
+          Faculty of Science, Atatürk University, 25240 Yakutiye, Erzurum, Türkiye<br />
+          Email: <code>{PROFILE.emailPublic}</code> <em>(active once Cloudflare Email Routing is enabled)</em>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

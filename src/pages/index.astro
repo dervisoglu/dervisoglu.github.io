@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE, PUBLIC_SOFTWARE, RESEARCH_THEMES } from '../data/site';
+import pubsData from '../data/publications.json';
+import { getCollection } from 'astro:content';
+
+const recentPapers = pubsData.publications
+  .filter((p) => p.category === 'article')
+  .slice(0, 5);
+
+const outreachPosts = (await getCollection('outreach'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout
+  lang="en"
+  title={PROFILE.titleEn}
+  description="Astrophysicist specializing in eclipsing binary stars, high-resolution stellar spectroscopy, scientific software, and science outreach."
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">Astrophysics · Spectroscopy · Scientific Software</span>
+          <h1>{PROFILE.titleEn}</h1>
+          <p class="hero-lead">
+            Observational and computational astrophysicist studying eclipsing and multiple binary stars,
+            spectral disentangling, non-radial stellar pulsations, and chemical abundances from mass transfer.
+          </p>
+          <p class="affil-line">
+            Associate Professor, <strong>Atatürk University</strong> (Dept. of Astronomy &amp; Space Sciences)
+            &nbsp;·&nbsp; Senior Researcher &amp; Observation Coordinator, <strong>Türkiye National Observatories (TRGÖZ)</strong>.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/research/">Explore Research</a>
+            <a class="btn" href="/software/">Open-Source Software</a>
+            <a class="btn" href="/publications/">Publications ({pubsData.metrics.total_works})</a>
+            <a class="btn" href="/tr/bilim-toplum/">Bilim &amp; Toplum (TR)</a>
+          </div>
+        </div>
+
+        <figure class="plotter-frame">
+          <img
+            src="/images/figures/fig03_sb2_rv_and_lc_binary.png"
+            alt="SB2 binary radial velocity curve and eclipsing light curve plotted with astropen"
+            loading="eager"
+          />
+          <figcaption>
+            Joint SB2 radial-velocity orbit and eclipsing light-curve diagnostic rendered with{' '}
+            <a href="/software/"><strong>astropen</strong></a> (classic Hershey vector-stroke typography).
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-val">{pubsData.metrics.journal_articles}</div>
+          <div class="metric-label">Journal Articles</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">{pubsData.metrics.first_author}</div>
+          <div class="metric-label">First-Author Works</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">{pubsData.metrics.total_citations}</div>
+          <div class="metric-label">Citations (OpenAlex)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">{PUBLIC_SOFTWARE.length}</div>
+          <div class="metric-label">Public Software Tools</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Research Pillars</h2>
+        <a class="more-link" href="/research/">All research themes →</a>
+      </div>
+      <div class="grid-2">
+        {RESEARCH_THEMES.map((theme) => (
+          <article class="card">
+            <h3>{theme.titleEn}</h3>
+            <p>{theme.summaryEn}</p>
+            <div class="tag-row">
+              {theme.tags.map((t) => <span class="tag">{t}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Public Scientific Software</h2>
+        <a class="more-link" href="/software/">Software hub →</a>
+      </div>
+      <div class="grid-3">
+        {PUBLIC_SOFTWARE.map((sw) => (
+          <article class="card">
+            <div class="tag-row" style="margin-top: 0;">
+              <span class="tag tag-accent">{sw.statusEn}</span>
+            </div>
+            <h3>{sw.name}</h3>
+            <p>{sw.taglineEn}</p>
+            <div class="tag-row">
+              {sw.stack.map((s) => <span class="tag">{s}</span>)}
+            </div>
+            <div style="margin-top: auto; padding-top: 0.65rem; display: flex; gap: 0.8rem; font-family: var(--font-mono); font-size: 0.8rem;">
+              <a href={sw.repoUrl} target="_blank" rel="noopener">GitHub →</a>
+              {sw.docsUrl && <a href={sw.docsUrl} target="_blank" rel="noopener">Live Docs →</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Recent Journal Articles</h2>
+        <a class="more-link" href="/publications/">Full publication list ({pubsData.metrics.total_works}) →</a>
+      </div>
+      <div>
+        {recentPapers.map((p) => (
+          <div class="pub-item">
+            <div class="pub-title">{p.title}</div>
+            <div class="pub-authors">{p.authors.slice(0, 6).join(', ')}{p.authors.length > 6 ? ' et al.' : ''}</div>
+            <div class="pub-meta">
+              <span class="tag tag-warm">{p.year}</span>
+              <span class="pub-venue">{p.venue}</span>
+              <span class="pub-links">
+                {p.doi && <a class="pub-badge" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI</a>}
+                <a class="pub-badge" href={p.ads_url} target="_blank" rel="noopener">ADS</a>
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Science &amp; Society / Bilim &amp; Toplum</h2>
+        <a class="more-link" href="/tr/bilim-toplum/">Read in Turkish →</a>
+      </div>
+      <div class="grid-3">
+        {outreachPosts.map((post) => (
+          <article class="card">
+            <div class="tag-row" style="margin-top: 0;">
+              <span class="tag tag-warm">{post.data.lang.toUpperCase()}</span>
+              <span class="tag">{post.data.category}</span>
+            </div>
+            <h3>
+              <a href={post.data.lang === 'tr' ? `/tr/bilim-toplum/${post.id}/` : `/outreach/${post.id}/`} style="color: inherit;">
+                {post.data.title}
+              </a>
+            </h3>
+            <p>{post.data.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

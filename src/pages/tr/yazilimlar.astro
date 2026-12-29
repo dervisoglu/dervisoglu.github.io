@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROFILE, PUBLIC_SOFTWARE } from '../../data/site';
+---
+
+<BaseLayout
+  lang="tr"
+  title="Yazılımlar"
+  description="Doç. Dr. Ahmet Dervişoğlu tarafından geliştirilen açık kaynaklı astrofizik ve tayfçılık yazılımları."
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="kicker">Açık Kaynak Astrofizik</span>
+      <h1>Bilimsel Yazılımlar</h1>
+      <p>
+        Astrofiziksel görselleştirme, tayfsal ayırma ve yüksek çözünürlüklü echelle tayfçılığı için geliştirilen açık
+        kaynaklı Python araçları. GitHub Pages bağlantısı etkinleştiğinde proje dokümantasyonları doğrudan{' '}
+        <code>dervisoglu.tr/&lt;proje&gt;/</code> adresinden erişilebilir.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container" style="display: flex; flex-direction: column; gap: 2.2rem;">
+      {PUBLIC_SOFTWARE.map((sw) => (
+        <article class="card" style="padding: 1.6rem;">
+          <div class="hero-grid" style="align-items: center;">
+            <div>
+              <div class="tag-row" style="margin-top: 0; margin-bottom: 0.55rem;">
+                <span class="tag tag-accent">{sw.statusTr}</span>
+                {sw.stack.map((s) => <span class="tag">{s}</span>)}
+              </div>
+              <h2 style="font-size: 1.6rem; margin-bottom: 0.45rem;">{sw.name}</h2>
+              <p style="font-weight: 600; color: var(--ink); margin-bottom: 0.65rem;">{sw.taglineTr}</p>
+              <p style="color: var(--ink-soft); margin-bottom: 1.1rem;">{sw.descriptionTr}</p>
+              <div class="btn-row">
+                <a class="btn btn-primary" href={sw.repoUrl} target="_blank" rel="noopener">
+                  GitHub Deposu
+                </a>
+                {sw.docsUrl && (
+                  <a class="btn" href={sw.docsUrl} target="_blank" rel="noopener">
+                    Dokümantasyon
+                  </a>
+                )}
+              </div>
+            </div>
+            <figure class="plotter-frame">
+              <img src={sw.figure} alt={`${sw.name} örnek çizim`} loading="lazy" />
+            </figure>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="card">
+        <h3>GitHub Profili</h3>
+        <p>
+          Güncel sürümler ve açık kaynaklı araçlar için:{' '}
+          <a href={PROFILE.githubUrl} target="_blank" rel="noopener">{PROFILE.githubUrl}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

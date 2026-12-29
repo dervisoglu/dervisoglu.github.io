@@ -1,0 +1,202 @@
+---
+import type { Lang } from '../data/site';
+
+interface Publication {
+  id: string;
+  title: string;
+  year: number;
+  authors: string[];
+  first_author: boolean;
+  venue: string;
+  volume: string;
+  issue: string;
+  pages: string;
+  doi: string | null;
+  arxiv: string | null;
+  url: string;
+  ads_url: string;
+  citations: number;
+  category: string;
+  bibkey: string;
+}
+
+interface Props {
+  publications: Publication[];
+  updatedAt: string;
+  lang?: Lang;
+}
+
+const { publications, updatedAt, lang = 'en' } = Astro.props;
+
+function formatAuthors(authors: string[]): string {
+  if (!authors || authors.length === 0) return 'A. Dervişoğlu et al.';
+  if (authors.length <= 6) return authors.join(', ');
+  return `${authors.slice(0, 5).join(', ')} et al. (${authors.length} authors)`;
+}
+
+function makeBibtex(p: Publication): string {
+  const entryType = p.category === 'proceedings' ? 'inproceedings' : 'article';
+  const lines = [
+    `@${entryType}{${p.bibkey},`,
+    `  author  = {${(p.authors || ['Dervisoglu, A.']).join(' and ')}},`,
+    `  title   = {{${p.title}}},`,
+    `  journal = {${p.venue}},`,
+    `  year    = {${p.year}},`,
+  ];
+  if (p.volume) lines.push(`  volume  = {${p.volume}},`);
+  if (p.pages) lines.push(`  pages   = {${p.pages}},`);
+  if (p.doi) lines.push(`  doi     = {${p.doi}},`);
+  lines.push('}');
+  return lines.join('\n');
+}
+
+const labels =
+  lang === 'en'
+    ? {
+        placeholder: 'Filter by title, author, journal, or year...',
+        all: 'All',
+        article: 'Journal Articles',
+        first: 'First Author',
+        proceedings: 'Proceedings',
+        catalog: 'Data Catalogs',
+        showing: 'Showing',
+        of: 'of',
+        synced: 'Synced from OpenAlex & ORCID on',
+        cited: 'citations',
+        bibtex: 'BibTeX',
+      }
+    : {
+        placeholder: 'Başlık, yazar, dergi veya yıla göre filtrele...',
+        all: 'Tümü',
+        article: 'Dergi Makaleleri',
+        first: 'İlk Yazar',
+        proceedings: 'Bildiriler',
+        catalog: 'Veri Katalogları',
+        showing: 'Gösterilen:',
+        of: '/',
+        synced: 'OpenAlex ve ORCID senkronizasyonu:',
+        cited: 'atıf',
+        bibtex: 'BibTeX',
+      };
+---
+
+<div class="pub-controls">
+  <input
+    id="pub-search"
+    class="pub-search"
+    type="search"
+    placeholder={labels.placeholder}
+    aria-label={labels.placeholder}
+  />
+  <div class="pub-tabs" role="tablist">
+    <button type="button" class="pub-tab active" data-filter="all">{labels.all}</button>
+    <button type="button" class="pub-tab" data-filter="article">{labels.article}</button>
+    <button type="button" class="pub-tab" data-filter="first">{labels.first}</button>
+    <button type="button" class="pub-tab" data-filter="proceedings">{labels.proceedings}</button>
+    <button type="button" class="pub-tab" data-filter="catalog">{labels.catalog}</button>
+  </div>
+</div>
+
+<p style="font-size: 0.84rem; color: var(--muted); margin: 0 0 1rem; font-family: var(--font-mono);">
+  <span id="pub-count">{labels.showing} {publications.length} {labels.of} {publications.length}</span>
+  &nbsp;·&nbsp; {labels.synced} {updatedAt}
+</p>
+
+<div id="pub-list">
+  {publications.map((p, idx) => {
+    const searchBlob = `${p.title} ${p.authors.join(' ')} ${p.venue} ${p.year}`.toLowerCase();
+    return (
+      <article
+        class="pub-item"
+        data-category={p.category}
+        data-first={p.first_author ? '1' : '0'}
+        data-search={searchBlob}
+      >
+        <div class="pub-title">{p.title}</div>
+        <div class="pub-authors">{formatAuthors(p.authors)}</div>
+        <div class="pub-meta">
+          <span class="tag tag-warm">{p.year}</span>
+          <span class="pub-venue">
+            {p.venue}
+            {p.volume ? `, ${p.volume}` : ''}
+            {p.pages ? `, ${p.pages}` : ''}
+          </span>
+          {p.first_author && (
+            <span class="tag tag-accent">{lang === 'en' ? 'First Author' : 'İlk Yazar'}</span>
+          )}
+          {p.citations > 0 && (
+            <span class="tag">{p.citations} {labels.cited}</span>
+          )}
+          <span class="pub-links">
+            {p.doi && (
+              <a class="pub-badge" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">
+                DOI
+              </a>
+            )}
+            {p.arxiv && (
+              <a class="pub-badge" href={`https://arxiv.org/abs/${p.arxiv}`} target="_blank" rel="noopener">
+                arXiv
+              </a>
+            )}
+            <a class="pub-badge" href={p.ads_url} target="_blank" rel="noopener">
+              ADS
+            </a>
+            <button type="button" class="pub-badge bib-toggle" data-target={`bib-${idx}`}>
+              {labels.bibtex}
+            </button>
+          </span>
+        </div>
+        <pre id={`bib-${idx}`} class="bibtex-box">{makeBibtex(p)}</pre>
+      </article>
+    );
+  })}
+</div>
+
+<script is:inline define:vars={{ showingLabel: labels.showing, ofLabel: labels.of }}>
+  (() => {
+    const search = document.getElementById('pub-search');
+    const tabs = Array.from(document.querySelectorAll('.pub-tab'));
+    const items = Array.from(document.querySelectorAll('.pub-item'));
+    const counter = document.getElementById('pub-count');
+    let activeFilter = 'all';
+
+    function applyFilter() {
+      const q = (search?.value || '').trim().toLowerCase();
+      let shown = 0;
+      for (const el of items) {
+        const cat = el.getAttribute('data-category');
+        const first = el.getAttribute('data-first') === '1';
+        const blob = el.getAttribute('data-search') || '';
+        const matchTab =
+          activeFilter === 'all' ||
+          (activeFilter === 'first' ? first : cat === activeFilter);
+        const matchText = !q || blob.includes(q);
+        const vis = matchTab && matchText;
+        el.style.display = vis ? '' : 'none';
+        if (vis) shown++;
+      }
+      if (counter) {
+        counter.textContent = `${showingLabel} ${shown} ${ofLabel} ${items.length}`;
+      }
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.getAttribute('data-filter') || 'all';
+        applyFilter();
+      });
+    });
+
+    search?.addEventListener('input', applyFilter);
+
+    document.querySelectorAll('.bib-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-target');
+        const box = id ? document.getElementById(id) : null;
+        if (box) box.classList.toggle('open');
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RESEARCH_THEMES } from '../data/site';
+---
+
+<BaseLayout
+  lang="en"
+  title="Research"
+  description="Research program in eclipsing and multiple binary stars, spectral disentangling, NLTE chemical abundances, non-radial pulsations, and binary evolution."
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="kicker">Research Program</span>
+      <h1>Binary Stars, Spectroscopy &amp; Stellar Evolution</h1>
+      <p>
+        My research combines high-resolution optical echelle spectroscopy with space-based photometry (TESS, Kepler)
+        to measure model-independent masses, radii, surface abundances, and oscillation properties of stars in close
+        and hierarchical binary systems.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container" style="display: flex; flex-direction: column; gap: 2.5rem;">
+      {RESEARCH_THEMES.map((theme) => (
+        <div class="hero-grid" style="align-items: start;">
+          <div>
+            <div class="tag-row" style="margin-bottom: 0.55rem;">
+              {theme.tags.map((t) => <span class="tag tag-accent">{t}</span>)}
+            </div>
+            <h2 style="font-size: 1.55rem; margin-bottom: 0.6rem;">{theme.titleEn}</h2>
+            <p style="color: var(--ink-soft); margin: 0;">{theme.summaryEn}</p>
+          </div>
+          <figure class="plotter-frame">
+            <img src={theme.figure} alt={theme.captionEn} loading="lazy" />
+            <figcaption>{theme.captionEn}</figcaption>
+          </figure>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Collaborations &amp; Observational Infrastructure</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Türkiye National Observatories (TRGÖZ)</h3>
+          <p>
+            Supporting national optical spectroscopy and observation coordination across Türkiye's premier
+            observatory facilities, including the 4-m Eastern Anatolia Observatory (DAG400) and TÜBİTAK National
+            Observatory (TUG / RTT150) instrumentation programs.
+          </p>
+        </div>
+        <div class="card">
+          <h3>International Spectroscopy Networks</h3>
+          <p>
+            Long-standing binary-star and NLTE abundance collaborations with colleagues across Europe and Eurasia
+            (including University of Zagreb, HERMES/Mercator observations, and regional Eurasia observatory
+            initiatives). Prospective MSc/PhD students interested in spectroscopy or binary modeling are welcome to reach out.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

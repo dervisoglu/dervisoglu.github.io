@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COURSES, PROFILE } from '../data/site';
+---
+
+<BaseLayout
+  lang="en"
+  title="Teaching"
+  description="Undergraduate and graduate astronomy and astrophysics courses taught by Dr. Ahmet Dervişoğlu at Atatürk University."
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="kicker">Atatürk University · Dept. of Astronomy &amp; Space Sciences</span>
+      <h1>Teaching &amp; Supervision</h1>
+      <p>
+        Undergraduate and graduate courses covering stellar astrophysics, thermodynamics, observational astronomy,
+        and modern computational spectroscopy. Official course announcements, schedules, and grades are maintained
+        on Atatürk University OBS/DBS.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        {COURSES.map((c) => (
+          <article class="card">
+            <div class="tag-row" style="margin-top: 0;">
+              <span class="tag tag-warm">{c.code}</span>
+              <span class="tag tag-accent">{c.levelEn}</span>
+            </div>
+            <h3>{c.titleEn}</h3>
+            <p>{c.descEn}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="card">
+        <h3>Graduate Thesis Opportunities (MSc / PhD)</h3>
+        <p>
+          Students interested in high-resolution stellar spectroscopy, TESS/Kepler eclipsing binaries,
+          asteroseismology, or scientific Python/MCMC tooling are welcome to get in touch or review recent papers on
+          the <a href="/publications/">Publications</a> page and institutional profile at{' '}
+          <a href={PROFILE.atauniUrl} target="_blank" rel="noopener">ATAÜNİ AVESİS</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

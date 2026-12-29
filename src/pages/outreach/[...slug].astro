@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('outreach', ({ data }) => data.lang === 'en');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout lang="en" title={post.data.title} description={post.data.description}>
+  <header class="page-header">
+    <div class="container narrow">
+      <div class="tag-row" style="margin-bottom: 0.7rem;">
+        <span class="tag tag-warm">{post.data.category}</span>
+        <span class="tag">{post.data.date.toISOString().slice(0, 10)}</span>
+      </div>
+      <h1>{post.data.title}</h1>
+      <p>{post.data.description}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container narrow prose">
+      {post.data.figure && (
+        <figure class="plotter-frame" style="margin: 0 0 1.8rem;">
+          <img src={post.data.figure} alt={post.data.figureCaption ?? post.data.title} />
+          {post.data.figureCaption && <figcaption>{post.data.figureCaption}</figcaption>}
+        </figure>
+      )}
+      <Content />
+      <p style="margin-top: 2.2rem; font-family: var(--font-mono); font-size: 0.84rem;">
+        <a href="/outreach/">← Back to Science &amp; Society</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
