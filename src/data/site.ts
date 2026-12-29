@@ -64,11 +64,11 @@ export const PUBLIC_SOFTWARE = [
   {
     name: 'astropen',
     taglineEn: 'Classic pen-plotter & A. V. Hershey vector-stroke typography for Matplotlib.',
-    taglineTr: 'Matplotlib için klasik çizici ve A. V. Hershey vektör tipografi kütüphanesi.',
+    taglineTr: 'Matplotlib için klasik çizici ve A. V. Hershey vektör yazı tipi kütüphanesi.',
     descriptionEn:
       'Brings the crisp vector aesthetics of SuperMongo and classic astrophysical journals directly to Matplotlib — complete with Hershey fonts, 4-sided inward ticks, touching panels, and publication-grade presets.',
     descriptionTr:
-      'SuperMongo ve klasik astrofizik dergilerinin temiz vektör çizim estetiğini Matplotlib ekosistemine taşır; Hershey yazı tipleri, dört kenarlı içe dönük çentikler ve yayın kalitesinde şablonlar sunar.',
+      'SuperMongo ve klasik astrofizik dergilerinin temiz vektör çizim estetiğini Matplotlib ekosistemine taşır; Hershey yazı tipleri, dört kenarlı içe dönük eksen çentikleri ve yayın kalitesinde stiller sunar.',
     repoUrl: 'https://github.com/dervisoglu/astropen',
     docsUrl: 'https://dervisoglu.tr/astropen/',
     ghPagesFallback: 'https://dervisoglu.github.io/astropen/',
@@ -80,11 +80,11 @@ export const PUBLIC_SOFTWARE = [
   {
     name: 'DERVIS',
     taglineEn: 'Disentangling Engine for Radial Velocity Influenced Spectroscopy.',
-    taglineTr: 'Dikine Hız Etkili Tayflar için Tayfsal Ayırma (Disentangling) Motoru.',
+    taglineTr: 'Dikine Hız Değişimli Tayflar için Tayfsal Ayırma (Disentangling) Motoru.',
     descriptionEn:
       'Spectral disentangling engine for binary and multiple stellar systems, separating composite time-series spectra into individual component spectra alongside orbital radial-velocity parameters.',
     descriptionTr:
-      'Çift ve çoklu yıldız sistemlerinin bileşik zaman-serisi tayflarını bileşen tayflarına ve yörünge dikine hız parametrelerine ayıran tayfsal ayırma yazılımı.',
+      'Çift ve çoklu yıldız sistemlerinin bileşik zaman-serisi tayflarını tekil bileşen tayflarına ve yörünge dikine hız parametrelerine ayıran tayfsal ayırma yazılımı.',
     repoUrl: 'https://github.com/dervisoglu/dervis',
     docsUrl: '',
     ghPagesFallback: '',
@@ -96,11 +96,11 @@ export const PUBLIC_SOFTWARE = [
   {
     name: 'PEGASUS',
     taglineEn: 'Parametric Echelle Graphical Assistant for Spectroscopic Unification and Spline-fitting.',
-    taglineTr: 'Echelle Tayfları için Etkileşimli Süreklilik Düzeltme ve Mertebe Birleştirme Aracı.',
+    taglineTr: 'Echelle Tayfları için Etkileşimli Süreklilik Normalizasyonu ve Mertebe Birleştirme Aracı.',
     descriptionEn:
       'Interactive graphical assistant for echelle blaze removal, continuum spline-fitting, cosmic-ray trimming, and multi-order spectrum merging in high-resolution stellar spectroscopy.',
     descriptionTr:
-      'Yüksek çözünürlüklü yıldız tayfçılığında echelle süreklilik düzeltme, spline uydurma, kozmik ışın temizleme ve mertebe birleştirme işlemleri için görsel yardımcı araç.',
+      'Yüksek çözünürlüklü yıldız tayfbiliminde echelle süreklilik normalizasyonu, spline uydurma, kozmik ışın temizleme ve mertebe birleştirme işlemleri için görsel analiz aracı.',
     repoUrl: 'https://github.com/dervisoglu/pegasus',
     docsUrl: '',
     ghPagesFallback: '',
@@ -119,10 +119,10 @@ export const RESEARCH_THEMES = [
     summaryEn:
       'Simultaneous light-curve and radial-velocity modeling of detached, semi-detached (Algol-type), and hierarchical multiple systems using space photometry (TESS, Kepler) and high-resolution ground-based spectroscopy.',
     summaryTr:
-      'Uzay ışıkölçümü (TESS, Kepler) ve yüksek çözünürlüklü yer konuşlu tayfçılık verileriyle ayrık, yarı-ayrık (Algol türü) ve hiyerarşik çoklu yıldız sistemlerinin eşzamanlı ışık eğrisi ve dikine hız modellemesi.',
+      'Uzay ışıkölçümü (TESS, Kepler) ve yüksek çözünürlüklü yer konuşlu tayf ölçümleriyle ayrık, yarı-ayrık (Algol türü) ve hiyerarşik çoklu yıldız sistemlerinin eşzamanlı ışık eğrisi ve dikine hız modellemesi.',
     figure: '/images/figures/fig03_sb2_rv_and_lc_binary.png',
     captionEn: 'Joint SB2 radial-velocity orbit and eclipsing light-curve diagnostic rendered with astropen.',
-    captionTr: 'astropen ile çizilmiş eşzamanlı SB2 dikine hız yörüngesi ve örten ışık eğrisi tanılama grafiği.',
+    captionTr: 'astropen ile çizilmiş eşzamanlı SB2 dikine hız yörüngesi ve örten ışık eğrisi modeli.',
     tags: ['SB2 / SB3', 'TESS & Kepler', 'Bayesian MCMC'],
   },
   {
@@ -132,7 +132,7 @@ export const RESEARCH_THEMES = [
     summaryEn:
       'Fourier- and wavelength-domain spectral separation combined with LTE/NLTE atmospheric modeling to trace CNO-processed material and non-conservative mass transfer in interacting binaries.',
     summaryTr:
-      'Fourier ve dalgaboyu uzayında tayfsal ayırma yöntemlerini LTE/NLTE atmosfer modellemesiyle birleştirerek etkileşen çift yıldızlarda CNO işlenmiş maddeyi ve korunumsuz kütle aktarımını izleme.',
+      'Fourier ve dalgaboyu uzayında tayfsal ayırma yöntemlerini LTE/NLTE atmosfer modellemesiyle birleştirerek etkileşen çift yıldızlarda CNO çevrimi ürünlerini ve korunumlu olmayan kütle aktarımını inceleme.',
     figure: '/images/figures/fig04_spectral_disentangling.png',
     captionEn: 'Multi-epoch composite spectra disentangled into primary and secondary component profiles.',
     captionTr: 'Çok dönemli bileşik tayfların baş ve yoldaş bileşen profillerine ayrıştırılması.',
@@ -145,7 +145,7 @@ export const RESEARCH_THEMES = [
     summaryEn:
       'Least-Squares Deconvolution (LSD) and high-cadence time-series spectroscopy of δ Scuti, γ Doradus, and rapidly rotating stars in eclipsing binaries to map oscillation modes and surface rotation.',
     summaryTr:
-      'Örten çift yıldızlardaki δ Scuti, γ Doradus ve hızlı dönen yıldızlarda En Küçük Kareler Ters Evrişimi (LSD) ve yüksek sıklıklı zaman-serisi tayfçılık ile zonklama kiplerinin ve yüzey dönmesinin incelenmesi.',
+      'Örten çift yıldızlardaki δ Scuti, γ Doradus ve hızlı dönen yıldızlarda LSD (Least-Squares Deconvolution) ve yüksek zaman çözünürlüklü tayf gözlemleriyle zonklama kiplerinin ve yüzey dönmesinin incelenmesi.',
     figure: '/images/figures/fig18_waterfall_ridgeline_nrp.png',
     captionEn: 'Time-series line-profile variation (LPV) ridgeline diagnostic for non-radial pulsation modes.',
     captionTr: 'Radyal olmayan zonklama kipleri için zaman-serisi çizgi profili değişimi (LPV) grafiği.',
@@ -158,7 +158,7 @@ export const RESEARCH_THEMES = [
     summaryEn:
       'Testing angular-momentum loss prescriptions and mass-transfer physics against fundamental stellar parameters, alongside regional spectroscopic observatory collaborations across Eurasia.',
     summaryTr:
-      'Açısal momentum kaybı ve kütle aktarımı fiziğinin temel yıldız parametreleriyle sınanması; Avrasya genelinde bölgesel tayfsal gözlemevi işbirlikleri ve ulusal gözlem koordinasyonu.',
+      'Açısal momentum kaybı ve kütle aktarımı fiziğinin temel yıldız parametreleriyle sınanması; Avrasya genelinde bölgesel tayf gözlemi işbirlikleri ve ulusal gözlem koordinasyonu.',
     figure: '/images/figures/fig05_hrd_evolutionary_tracks.png',
     captionEn: 'Hertzsprung–Russell diagram evolutionary tracks comparing binary components against models.',
     captionTr: 'Çift yıldız bileşenlerinin evrimsel modellerle karşılaştırıldığı Hertzsprung–Russell diyagramı.',
@@ -171,7 +171,7 @@ export const EMPLOYMENTS = [
     period: '2025 – present',
     periodTr: '2025 – günümüz',
     roleEn: 'Senior Researcher & Observation Coordinator (Spectroscopy)',
-    roleTr: 'Başuzman Araştırmacı & Gözlem Koordinatörlüğü (Tayfçılık)',
+    roleTr: 'Başuzman Araştırmacı & Gözlem Koordinatörlüğü (Tayfbilim)',
     orgEn: 'Türkiye National Observatories (TRGÖZ)',
     orgTr: 'Türkiye Ulusal Gözlemevleri (TRGÖZ)',
   },
@@ -269,7 +269,7 @@ export const COURSES = [
     descEn:
       'Laws of thermodynamics, equations of state, entropy, thermodynamic potentials, and astrophysical applications to stellar gases and radiation fields.',
     descTr:
-      'Termodinamiğin yasaları, hal denklemleri, entropi, termodinamik potansiyeller ve yıldız gazları ile ışınım alanlarına astrofizik uygulamaları.',
+      'Termodinamiğin yasaları, durum denklemleri, entropi, termodinamik potansiyeller ve yıldız gazları ile ışınım alanlarına astrofizik uygulamaları.',
   },
   {
     code: 'FİZ',
@@ -287,10 +287,10 @@ export const COURSES = [
     levelEn: 'Graduate',
     levelTr: 'Lisansüstü',
     titleEn: 'High-Resolution Stellar Spectroscopy & Binary Modeling',
-    titleTr: 'Yüksek Çözünürlüklü Yıldız Tayfçılığı ve Çift Yıldız Modellemesi',
+    titleTr: 'Yüksek Çözünürlüklü Yıldız Tayfbilimi ve Çift Yıldız Modellemesi',
     descEn:
       'Echelle data reduction, barycentric frames, radial velocity & spectral disentangling, atmospheric parameter inference, and Bayesian MCMC workflows.',
     descTr:
-      'Echelle veri indirgeme, barisantrik düzeltme, dikine hız ve tayfsal ayırma, atmosfer parametresi kestirimi ve Bayesçi MCMC analiz akışları.',
+      'Echelle veri indirgeme, barisantrik hız düzeltmesi, dikine hız ve tayfsal ayırma, atmosfer parametresi kestirimi ve Bayesçi MCMC analiz yöntemleri.',
   },
 ];

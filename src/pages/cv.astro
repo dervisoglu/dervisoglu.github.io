@@ -78,7 +78,7 @@ import { EDUCATIONS, EMPLOYMENTS, PROFILE } from '../data/site';
         <p>
           <strong>Department of Astronomy and Space Sciences</strong><br />
           Faculty of Science, Atatürk University, 25240 Yakutiye, Erzurum, Türkiye<br />
-          Email: <code>{PROFILE.emailPublic}</code> <em>(active once Cloudflare Email Routing is enabled)</em>
+          Email: <a href={`mailto:${PROFILE.emailPublic}`}><code>{PROFILE.emailPublic}</code></a>
         </p>
       </div>
     </div>

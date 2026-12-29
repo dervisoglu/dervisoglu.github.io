@@ -78,7 +78,7 @@ import { EDUCATIONS, EMPLOYMENTS, PROFILE } from '../../data/site';
         <p>
           <strong>Astronomi ve Uzay Bilimleri Bölümü</strong><br />
           Fen Fakültesi, Atatürk Üniversitesi, 25240 Yakutiye, Erzurum<br />
-          E-posta: <code>{PROFILE.emailPublic}</code> <em>(Cloudflare E-posta Yönlendirmesi ile etkinleştirilecektir)</em>
+          E-posta: <a href={`mailto:${PROFILE.emailPublic}`}><code>{PROFILE.emailPublic}</code></a>
         </p>
       </div>
     </div>

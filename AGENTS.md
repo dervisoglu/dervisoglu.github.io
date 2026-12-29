@@ -12,3 +12,9 @@ Repository for Dr. Ahmet Dervişoğlu's personal academic, institutional, softwa
 - Local dev server: `npm run dev` (http://127.0.0.1:4321)
 - Production build check: `npm run build`
 - Sync publications from ORCID + OpenAlex (+ optional `ADS_API_TOKEN`): `npm run sync:pubs`
+
+## Turkish Terminology & Pending Text Revision
+- **Spectroscopy in Turkish:** Always use **tayfbilim** or **tayf ölçüm** — NEVER use *"tayfçılık"*.
+- **Massive stars:** Always use **büyük kütleli** — NEVER *"masif"*.
+- **Pending revision reminder (2026-12-29):** Pass 1 completed (removed all `tayfçılık`/`tayfçılığı` → `tayfbilim`/`tayf ölçümü`, fixed `durum denklemleri`, `korunumlu olmayan kütle aktarımı`, `yüksek zaman çözünürlüklü`, `spektrograf`, renamed slug to `erzurumdan-gokyuzune-dag400-ve-tayfbilim.md`). Keep checking Turkish pages during full manual editorial review with Prof. Dervişoğlu.
+

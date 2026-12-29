@@ -1,10 +1,10 @@
 ---
 title: "Bir Yıldızı Teraziye Koymadan Nasıl Tartarız? Örten Çift Yıldızlar ve Tayfsal Ayırma"
-description: "Yüzlerce ışık yılı uzaktaki yıldızların kütlelerini, yarıçaplarını ve kimyasal bileşimlerini yüksek çözünürlüklü tayfçılık ve örten çift yıldızlar sayesinde nasıl yüzde 1 hassasiyetle ölçüyoruz?"
+description: "Yüzlerce ışık yılı uzaktaki yıldızların kütlelerini, yarıçaplarını ve kimyasal bileşimlerini yüksek çözünürlüklü tayf ölçümleri ve örten çift yıldızlar sayesinde nasıl yüzde 1 hassasiyetle ölçüyoruz?"
 date: 2026-12-29
 lang: tr
 category: "Popüler Astrofizik"
-tags: ["çift yıldızlar", "tayfçılık", "astrofizik"]
+tags: ["çift yıldızlar", "tayfbilim", "astrofizik"]
 featured: true
 figure: "/images/figures/fig03_sb2_rv_and_lc_binary.png"
 figureCaption: "Bir örten çift yıldızın dikine hız yörüngesi (üstte) ve tutulma ışık eğrisi (altta)."
@@ -18,7 +18,7 @@ Astrofizikte bir yıldızın kaderini belirleyen en temel nicelik **kütlesidir*
 
 İki yıldız ortak kütle merkezi etrafında dolanırken yörünge düzlemi bizim bakış doğrultumuza yakınsa, her dolanımda biri diğerinin önünden geçerek **tutulma** yaratır. Uzay teleskoplarıyla (örneğin TESS ve Kepler) kaydedilen bu parlaklık düşüşlerinden yıldızların göreli yarıçaplarını ve yörünge eğimini ($i$) belirleriz.
 
-Aynı sistemi yüksek çözünürlüklü bir **tayfçeker** ile izlediğimizde ise, yıldızlar bize doğru yaklaşırken tayf çizgileri maviye, uzaklaşırken kırmızıya kayar. Kepler'in üçüncü yasası bu iki gözlemi doğrudan kütleye bağlar:
+Aynı sistemi yüksek çözünürlüklü bir **spektrograf** (tayfçeker) ile izlediğimizde ise, yıldızlar bize doğru yaklaşırken tayf çizgileri maviye, uzaklaşırken kırmızıya kayar. Kepler'in üçüncü yasası bu iki gözlemi doğrudan kütleye bağlar:
 
 $$M_1 + M_2 = \frac{4\pi^2 a^3}{G P^2}$$
 
